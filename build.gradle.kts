@@ -16,6 +16,11 @@ java {
 }
 
 dependencies {
+
+    implementation(platform("org.apache.logging.log4j:log4j-bom:2.26.1"))
+    implementation("org.apache.logging.log4j:log4j-api")
+    runtimeOnly("org.apache.logging.log4j:log4j-core")
+
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

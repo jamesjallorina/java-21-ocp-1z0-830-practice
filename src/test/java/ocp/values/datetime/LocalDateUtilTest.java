@@ -1,10 +1,12 @@
 package ocp.values.datetime;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import java.time.DateTimeException;
 import java.time.LocalDate;
+import java.time.ZoneId;
+
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LocalDateUtilTest {
 
@@ -56,5 +58,35 @@ public class LocalDateUtilTest {
         LocalDate other = LocalDate.of(2027, 1, 1);
         var result = LocalDateUtil.compare(date, other);
         assertTrue(result != 0);
+    }
+
+    @Test
+    void compareDefaultLocalDateUtilNow() {
+        LocalDate expected = LocalDate.now(ZoneId.of("Asia/Singapore"));
+        LocalDate now = LocalDateUtil.now();
+        assertEquals(expected, now);
+    }
+
+    @Test
+    void compareLocalDateUtilValidZones() {
+        LocalDate expected = LocalDate.now(ZoneId.of("Asia/Qatar"));
+        LocalDate actual = LocalDateUtil.now(Zones.ASIA_QATAR);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void compareLocalDateUtilWithFallback() {
+        ZoneId fallback = ZoneId.of("Asia/Seoul");
+        LocalDate expected = LocalDate.now(ZoneId.of("Asia/Singapore"));
+        LocalDate actual = LocalDateUtil.now(Zones.ASIA_SINGAPORE, fallback);
+        assertEquals(expected, actual);
+        expected = LocalDate.now(fallback);
+        actual = LocalDateUtil.now("Asia/Invalid", fallback);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void compareLocalDateUtilWithException() {
+        assertThrows(DateTimeException.class, () -> LocalDateUtil.now("Asia/Invalid"));
     }
 }
